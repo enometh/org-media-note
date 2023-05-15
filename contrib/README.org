@@ -1,0 +1,32 @@
+
+* About org-media-notes/contrib
+** Sample setup in ~/.emacs.d/init.el
+#+begin_src elisp
+;;; * Pre-Reqs - load the pre-reqs
+(require 'mpv)
+(require 'org-ref)
+
+;;; * Org-Media-Note
+(add-to-list 'load-path  "~/elisp/pkg/org-media-note")
+(require 'org-media-note)
+(require 'org-media-note-org-ref)
+
+(setq org-media-note-use-cite t)
+(setq org-media-note-use-org-ref t)
+(setq org-media-note-cite-format-fn #'org-media-note-ref-cite)
+(setq org-media-note-use-refcite-first t)
+(add-hook 'org-mode-hook 'org-media-note-mode)
+
+;;(bibtex-completion-init) - before bibtex-completion-find-pdf can work
+
+
+;;; * Contribs - or use some of these contribs
+(add-to-list 'load-path "~/elisp/pkg/org-media-note/contrib")
+
+;;; * Misc contribs
+
+(require 'org-pdf-open)
+;; provides some unpolished integration with mupdf/evince, pdfcite org
+;; links.
+
+#+end_src
