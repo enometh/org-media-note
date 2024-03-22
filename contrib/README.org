@@ -23,6 +23,11 @@
 ;;; * Contribs - or use some of these contribs
 (add-to-list 'load-path "~/elisp/pkg/org-media-note/contrib")
 
+;; ** OMN-PLAYBACK-POSITIONS
+(require 'omn-mpv-playback-position-transient)
+;; (keymap-set org-mode-map "s-l" 'org-ref-bibtex-hydra/body)
+
+
 ;;; * Misc contribs
 
 (require 'org-pdf-open)
