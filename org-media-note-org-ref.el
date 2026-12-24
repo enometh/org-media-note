@@ -121,4 +121,17 @@
 ;;  to remove all advice (advice-mapc (lambda (advice _props) (advice-remove symbol advice)) 'org-ref-find-bibliography-in-org-src-buffer-around-advice)
 ;; (advice-get-all 'org-ref-find-bibliography)
 
+
+;; see org-ref-citation-links.el
+(define-advice org-ref-read-key (:around (orig-fn) using-citar)
+  (if (featurep 'citar)
+      (let* ((citar-bibliography (org-ref-find-bibliography)))
+	(citar-select-ref))
+    (funcall orig-fn)))
+
+(when nil
+(advice-remove 'org-ref-read-key  #'org-ref-read-key@using-citar)
+(advice-add 'org-ref-read-key :around #'org-ref-read-key@using-citar
+	      '((name . using-citar))))
+
 (provide 'org-media-note-org-ref)
